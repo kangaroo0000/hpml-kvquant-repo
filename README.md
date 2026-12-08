@@ -1,7 +1,6 @@
 # Smaller and Faster: Fused Low-Bit KV-Cache Attention for Streaming Video Generation
 
 NYU ECE-GY 9143 High Performance Machine Learning (Fall 2026) final project.
-Chung-Mou (Beckham) Pan (cmp794), [Teammate Name] ([NetID]).
 
 Autoregressive video diffusion models (Self Forcing, LongLive; both on Wan2.1-T2V-1.3B) generate a
 video chunk by chunk and attend to a KV cache of all previous frames. At 480p that cache grows by about
