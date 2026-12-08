@@ -20,6 +20,21 @@ correction of Tuncer et al., TempoKV, Forcing-KV).
 | **Bias correction** | At INT2 it lifts PSNR 13.1 → 14.1 dB and LPIPS 0.495 → 0.375, and **removes the drift**: PSNR stays at 13.4–13.6 dB over 45 s instead of falling from 13.7 to 11.4. Fused into our kernel it costs +28% at kernel level (FlexAttention: +37%). |
 | **Negative result** | Fused kernels that unpack the cache in registers (per-token FP8, INT4) are **no faster than the unfused path**: each 128-row query tile unpacks the whole cache again, and attention here is compute-bound. That motivated `fp8blk`. |
 
+<p align="center"><img src="results/figs/summary_kernel.png" width="80%" alt="ms per attention call vs cached tokens: fp8blk tracks cuDNN BF16 and beats it at long caches; unfused and unpack-based fused kernels are slower"></p>
+
+*Kernel time per attention call (one layer, 4,680-token query, H100 PCIe). fp8blk (orange) matches or beats cuDNN BF16 from
+94k cached tokens up; the fused INT4 kernel that unpacks in registers (gray dashed) sits on top of unfused INT4.*
+
+<p align="center"><img src="results/figs/summary_stream.png" width="90%" alt="Median self-attention ms per chunk in LongLive's schedule, window and global attention"></p>
+
+*LongLive's real attention schedule (30 layers × 5 passes per 3-frame chunk) over a persistent quantized ring cache, median ms per chunk.*
+
+<p align="center"><img src="results/figs/summary_oom.png" width="40%" alt="Longest video before out of memory: BF16 51 s, FP8 105 s, INT4 171 s">
+<img src="results/figs/summary_drift.png" width="55%" alt="PSNR vs BF16 over time: INT2 drifts down, INT2 with bias correction stays flat"></p>
+
+*Left: longest video before running out of memory (global attention, 80 GB). Right: Self Forcing, 717 frames. Without
+correction INT2 keeps drifting away from the BF16 video; with the Jensen-bias correction it holds flat.*
+
 All numbers, figures and caveats: **[docs/RESULTS.md](docs/RESULTS.md)**. Engineering notes and the decisions
 behind them (why cuDNN is the baseline, why `fp8blk`, what went wrong): **[docs/NOTES.md](docs/NOTES.md)**.
 Paper numbers and what we re-implemented: **[baselines/LITERATURE.md](baselines/LITERATURE.md)**.
@@ -69,6 +84,17 @@ N=2 bash scripts/run_h100.sh tempokv compare     # TempoKV protocol (~9 h at N=2
 ```
 
 Full instructions for RunPod and NYU HPC, timings and costs: **[docs/REPRODUCE.md](docs/REPRODUCE.md)**.
+
+## Milestones
+
+| # | Milestone (from the proposal / midpoint checkpoint) | Status |
+|---|---|---|
+| M1 | Profile Self Forcing / LongLive in BF16: time split, cache growth, rooflines | Done (H100): `fps`, per-module GPU timing, kernel table |
+| M2 | Unfused quantized baseline (FP8 / INT4, dequantize then attend) | Done: midpoint, then rerun on torch 2.8 with cuDNN |
+| M3 | Fused Triton kernel, FP8 path | Done: `fp8`, `fp8dot`, and `fp8blk` (per-block scales, FP8 tensor cores), tuned |
+| M4 | Fused INT4 path with the Jensen-bias correction fused in | Done: `int4`, `int4` + bias correction (3 variants, tuned); INT4 not yet faster than unfused |
+| M5 | Streaming cache manager (sink + sliding window, no repacking) | Done as `kvq/cache.py` + streaming simulation; not yet wired into LongLive's own cache |
+| M6 | Evaluation: kernel speed, frames/s, max length before OOM, quality, rooflines | Done on the H100. Pending: VBench-Long, A100 sweep, more prompts |
 
 ## Status
 
