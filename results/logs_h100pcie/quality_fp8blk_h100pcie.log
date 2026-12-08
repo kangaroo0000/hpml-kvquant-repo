@@ -1,0 +1,23 @@
+/root/work/venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/root/work/venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth
+  0%|          | 0.00/233M [00:00<?, ?B/s] 10%|█         | 24.1M/233M [00:00<00:00, 253MB/s] 26%|██▌       | 60.0M/233M [00:00<00:00, 325MB/s] 42%|████▏     | 96.9M/233M [00:00<00:00, 353MB/s] 58%|█████▊    | 134M/233M [00:00<00:00, 367MB/s]  73%|███████▎  | 171M/233M [00:00<00:00, 373MB/s] 89%|████████▊ | 206M/233M [00:00<00:00, 373MB/s]100%|██████████| 233M/233M [00:00<00:00, 362MB/s]
+results/h100pcie_ll_fp8blk_30s/videos/rank0-0-0_lora.mp4: psnr=12.9006  ssim=0.4085  lpips=0.3905  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-1-0_lora.mp4: psnr=14.2880  ssim=0.4659  lpips=0.4129  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-10-0_lora.mp4: psnr=20.4417  ssim=0.8620  lpips=0.0975  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-11-0_lora.mp4: psnr=23.2316  ssim=0.7798  lpips=0.1266  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-12-0_lora.mp4: psnr=17.0687  ssim=0.7230  lpips=0.1856  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-13-0_lora.mp4: psnr=12.9565  ssim=0.3791  lpips=0.4606  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-14-0_lora.mp4: psnr=17.2468  ssim=0.7734  lpips=0.1456  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-15-0_lora.mp4: psnr=16.9863  ssim=0.5372  lpips=0.2717  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-2-0_lora.mp4: psnr=18.3514  ssim=0.6541  lpips=0.1699  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-3-0_lora.mp4: psnr=20.6835  ssim=0.5448  lpips=0.2792  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-4-0_lora.mp4: psnr=26.8806  ssim=0.8811  lpips=0.0377  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-5-0_lora.mp4: psnr=13.6830  ssim=0.5335  lpips=0.3141  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-6-0_lora.mp4: psnr=28.2332  ssim=0.8807  lpips=0.0401  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-7-0_lora.mp4: psnr=19.6678  ssim=0.7205  lpips=0.1651  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-8-0_lora.mp4: psnr=36.5293  ssim=0.9704  lpips=0.0098  (477 frames)
+results/h100pcie_ll_fp8blk_30s/videos/rank0-9-0_lora.mp4: psnr=20.7247  ssim=0.6709  lpips=0.1463  (477 frames)
+saved results/quality_ll_30s_fp8blk_h100pcie.csv

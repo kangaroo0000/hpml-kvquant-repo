@@ -1,0 +1,7 @@
+# on top of torch 2.8 + LongLive's requirements
+lpips
+scikit-image
+pandas
+matplotlib
+imageio[ffmpeg]
+omegaconf

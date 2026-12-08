@@ -1,0 +1,52 @@
+paper,model,setting,method,metric,value,gpu,our_experiment
+TempoKV,Self-Forcing-Wan-1.3B,480p 717 frames MovieGen-128,BF16,latency_s,337.9,unnamed,tempokv (H100)
+TempoKV,Self-Forcing-Wan-1.3B,480p 717 frames MovieGen-128,TempoKV,latency_overhead_pct,11.9,unnamed,m5 unfused_* vs bf16 + compare script estimate
+TempoKV,Self-Forcing-Wan-1.3B,480p 717 frames MovieGen-128,QVG,latency_overhead_pct,15.5,unnamed,(not reimplemented)
+TempoKV,Self-Forcing-Wan-1.3B,480p 717 frames MovieGen-128,RTN/KIVI,latency_overhead_pct,23.5-25.2,unnamed,m5 unfused_int4 vs bf16
+TempoKV,Self-Forcing-Wan-1.3B,480p 717 frames MovieGen-128,QuaRot,latency_overhead_pct,103.9,unnamed,
+TempoKV,Self-Forcing-Wan-1.3B,INT4,RTN/KIVI/QuaRot,compression_x,3.20,,m2/m34 cache_mb ratio (int4 g32)
+TempoKV,Self-Forcing-Wan-1.3B,INT4,QVG,compression_x,3.49,,
+TempoKV,Self-Forcing-Wan-1.3B,INT4,TempoKV k5v3,compression_x,3.65,,
+TempoKV,Self-Forcing-Wan-1.3B,INT2,RTN/KIVI/QuaRot,compression_x,5.33,,
+TempoKV,Self-Forcing-Wan-1.3B,INT2,TempoKV k2v2,compression_x,6.71,,
+TempoKV,Self-Forcing-Wan-1.3B,BF16,BF16,oom_video_frames,815,unnamed,oom (H100 80GB) x4 video frames
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,RTN,psnr,16.80,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,RTN,ssim,0.66,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,RTN,lpips,0.24,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,RTN,visual_quality,71.14,,vbench_summary visual_quality_mean6
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,KIVI,psnr,16.67,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,KIVI,lpips,0.26,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,KIVI,visual_quality,70.07,,
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,QuaRot,psnr,16.81,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,QuaRot,lpips,0.24,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,QuaRot,visual_quality,71.96,,
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,QVG,psnr,18.86,,
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,TempoKV k5v3,psnr,24.17,,
+TempoKV,Self-Forcing-Wan-1.3B,INT4 717 frames,TempoKV k5v3,lpips,0.06,,
+TempoKV,Self-Forcing-Wan-1.3B,717 frames,BF16,visual_quality,74.23,,vbench_summary (bf16 run)
+TempoKV,Self-Forcing-Wan-1.3B,INT2 717 frames,RTN,psnr,12.03,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT2 717 frames,RTN,lpips,0.57,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT2 717 frames,KIVI,psnr,14.11,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT2 717 frames,QuaRot,psnr,11.68,,tempokv / quality
+TempoKV,Self-Forcing-Wan-1.3B,INT2 717 frames,TempoKV k2v2,psnr,19.85,,
+QVG (self-reported),LongCat/HY-WorldPlay/Self-Forcing,,QVG,latency_overhead_pct,<4,,
+QVG (self-reported),LongCat/HY-WorldPlay/Self-Forcing,,QVG,memory_reduction_x,up to 7,,
+Forcing-KV,LongLive,5 s VBench-946,Full KV,dit_fps,21.85,H200,fps (H100 PCIe)
+Forcing-KV,LongLive,30 s MovieGen-128,Full KV,dit_fps,21.10,H200,fps (H100 PCIe)
+Forcing-KV,LongLive,60 s MovieGen-128,Full KV,dit_fps,20.48,H200,fps (H100 PCIe)
+Forcing-KV,Self Forcing,5 s VBench-946,Full KV,dit_fps,19.56,H200,fps (H100 PCIe)
+Forcing-KV,Self Forcing,30 s MovieGen-128,Full KV,dit_fps,17.76,H200,
+Forcing-KV,LongLive,5 s,Forcing-KV,dit_fps,29.58,H200,
+Forcing-KV,LongLive,30 s,Forcing-KV,dit_fps,26.77,H200,
+Forcing-KV,LongLive,60 s,Forcing-KV,dit_fps,26.71,H200,
+Forcing-KV,Self Forcing,5 s,Forcing-KV,dit_fps,28.18,H200,
+Forcing-KV,Self Forcing,30 s,Forcing-KV,dit_fps,26.65,H200,
+Forcing-KV,both,,Forcing-KV,cache_memory_reduction_pct,30,H200,
+Quantized Keys Steal Attention,MAGI-1,INT2 g32 QuaRot+RTN,bias correction (FlexAttention),latency_overhead_pct,5,unnamed,m34 flex_int4_bc vs flex_int4; fused_int4_bc vs fused_int4
+Quantized Keys Steal Attention,MAGI-1,INT2 g32 QuaRot+RTN,no correction,psnr,17.10,,
+Quantized Keys Steal Attention,MAGI-1,INT2 g32 QuaRot+RTN,with correction,psnr,22.97,,quality int2 rtn vs int2 rtn + bias-corr
+Quantized Keys Steal Attention,MAGI-1,INT2 g32 QuaRot+RTN,no correction,vbench,70.24,,
+Quantized Keys Steal Attention,MAGI-1,INT2 g32 QuaRot+RTN,with correction,vbench,78.02,,
+Quantized Keys Steal Attention,MAGI-1,BF16,BF16,vbench,78.27,,
+LongLive (as cited in proposal),LongLive-1.3B,,BF16,video_fps,20.7,H100,fps (H100 PCIe)
+LongLive (as cited in proposal),LongLive-1.3B,,FP8 weights,video_fps,24.8,H100,

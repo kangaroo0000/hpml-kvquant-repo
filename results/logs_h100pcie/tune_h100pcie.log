@@ -1,0 +1,4 @@
+bf16: best 18.556 ms  --bm 128 --bn 64 --warps 8 --stages 4
+fp8: best 32.103 ms  --bm 128 --bn 32 --warps 4 --stages 4
+int4: best 28.672 ms  --bm 128 --bn 32 --warps 4 --stages 3
+fp8+fp8dot: best 23.513 ms  --bm 128 --bn 128 --warps 8 --stages 3

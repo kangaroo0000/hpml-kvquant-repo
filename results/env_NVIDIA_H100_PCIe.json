@@ -1,0 +1,12 @@
+{
+ "python": "3.12.3",
+ "torch": "2.8.0+cu128",
+ "cuda": "12.8",
+ "triton": "3.4.0",
+ "flash_attn": "2.8.3",
+ "gpu": "NVIDIA H100 PCIe",
+ "gpu_mem_gb": 79.2,
+ "capability": "9.0",
+ "fp8_tensor_cores": true,
+ "driver": "595.112.07, 310.00 W"
+}

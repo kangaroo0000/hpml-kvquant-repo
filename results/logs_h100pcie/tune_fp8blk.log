@@ -1,0 +1,1 @@
+fp8blk: best 14.680 ms  --bm 128 --bn 128 --warps 8 --stages 3

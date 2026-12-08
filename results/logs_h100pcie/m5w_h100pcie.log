@@ -1,0 +1,11 @@
+longlive_ref: mean    371.4 ms/chunk  last    350.4 ms  cache 3.21 GB (30 layers)  peak 3.51 GB
+  bf16_cudnn: mean    315.5 ms/chunk  last    301.3 ms  cache 4.02 GB (30 layers)  peak 4.07 GB
+        bf16: mean    378.6 ms/chunk  last    373.6 ms  cache 3.21 GB (30 layers)  peak 3.27 GB
+ unfused_fp8: mean    435.7 ms/chunk  last    441.3 ms  cache 1.63 GB (30 layers)  peak 2.08 GB
+unfused_int4: mean    520.4 ms/chunk  last    528.9 ms  cache 1.00 GB (30 layers)  peak 1.6 GB
+         fp8: mean    583.1 ms/chunk  last    593.0 ms  cache 1.63 GB (30 layers)  peak 1.78 GB
+      fp8dot: mean    468.2 ms/chunk  last    450.9 ms  cache 1.63 GB (30 layers)  peak 1.78 GB
+      fp8blk: mean    345.5 ms/chunk  last    325.4 ms  cache 1.61 GB (30 layers)  peak 1.78 GB
+        int4: mean    541.2 ms/chunk  last    549.7 ms  cache 1.00 GB (30 layers)  peak 1.16 GB
+      int4bc: mean    693.4 ms/chunk  last    702.7 ms  cache 1.00 GB (30 layers)  peak 1.15 GB
+saved results/m5_stream_window_h100pcie.csv

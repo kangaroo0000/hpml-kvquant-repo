@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+/logs/
+prompts/tmp/
+results/*/videos/
+results/*/trace.json
+*.mp4
+*.tar
+*.tgz

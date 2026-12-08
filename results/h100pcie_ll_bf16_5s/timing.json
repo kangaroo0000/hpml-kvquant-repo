@@ -1,0 +1,47 @@
+{
+  "tag": "h100pcie_ll_bf16_5s",
+  "gpu": "NVIDIA H100 PCIe",
+  "torch": "2.8.0+cu128",
+  "model": "longlive",
+  "kv_mode": "bf16",
+  "kv_method": "",
+  "bias_corr": false,
+  "kv_impl": "fakequant",
+  "sink_bf16": false,
+  "latent_frames": 21,
+  "video_frames": 84,
+  "seconds": 5,
+  "local_attn_size": 12,
+  "sink_size": 3,
+  "videos_generated": 2,
+  "timing_from": "last video",
+  "inference_s": 8.5,
+  "video_fps": 9.88,
+  "peak_alloc_gb": 23.12,
+  "peak_reserved_gb": 24.02,
+  "gpu_ms": {
+    "text_encoder": 47.5,
+    "attn_kernel": 1868.9,
+    "self_attn_total": 3727.5,
+    "cross_attn": 506.2,
+    "block_total": 5670.8,
+    "vae_decode": 2656.8
+  },
+  "calls": {
+    "text_encoder": 1,
+    "attn_kernel": 1050,
+    "self_attn_total": 1050,
+    "cross_attn": 1050,
+    "block_total": 1050,
+    "vae_decode": 1
+  },
+  "dit_fps": 14.81,
+  "breakdown_pct": {
+    "self_attn_kernel": 22.3,
+    "self_attn_other (qkv proj, rope, cache clone/roll)": 22.2,
+    "cross_attn": 6.0,
+    "ffn_norm_modulation": 17.2,
+    "vae_decode": 31.7,
+    "text_encoder": 0.6
+  }
+}

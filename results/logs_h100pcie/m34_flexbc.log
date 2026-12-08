@@ -1,0 +1,14 @@
+device: NVIDIA H100 PCIe | torch 2.8.0+cu128 | fp8 tensor cores: True | flash_attn: True | FA3: False
+
+   Nq  Ncache        method       ms vs_bf16* vs_unfused  cacheMB   relerr  TFLOP/s
+-----------------------------------------------------------------------------------
+ 4680   32760    sdpa_cudnn    2.873    1.00x               192.0 0.00e+00    374.8
+ 4680   32760    sdpa_flash    4.577    0.63x               192.0 3.10e-03    235.2
+ 4680   32760    flash_bf16    4.405    0.65x               192.0 3.10e-03    244.4
+ 4680   32760  flex_int4_bc    8.298    0.35x                60.0 1.07e-01    129.7
+ 4680  187200    sdpa_cudnn   15.184    1.00x              1096.9 0.00e+00    363.4
+ 4680  187200    sdpa_flash   25.085    0.60x              1096.9 3.11e-03    219.9
+ 4680  187200    flash_bf16   23.253    0.65x              1096.9 3.11e-03    237.3
+ 4680  187200  flex_int4_bc   43.791    0.35x               342.8 1.20e-01    126.0
+
+saved results/m34_flexbc_h100pcie.csv   (vs_bf16* = speedup over the fastest BF16 baseline measured for that shape)

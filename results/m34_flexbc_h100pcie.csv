@@ -1,0 +1,9 @@
+gpu,torch,nq,ncache,method,ms,best_bf16,speedup_vs_best_bf16,speedup_vs_unfused,cache_mb,rel_err_vs_bf16,tflops
+NVIDIA H100 PCIe,2.8.0+cu128,4680,32760,sdpa_cudnn,2.8726,sdpa_cudnn,1.0,,192.0,0.00e+00,374.8
+NVIDIA H100 PCIe,2.8.0+cu128,4680,32760,sdpa_flash,4.577,sdpa_cudnn,0.628,,192.0,3.10e-03,235.2
+NVIDIA H100 PCIe,2.8.0+cu128,4680,32760,flash_bf16,4.4053,sdpa_cudnn,0.652,,192.0,3.10e-03,244.4
+NVIDIA H100 PCIe,2.8.0+cu128,4680,32760,flex_int4_bc,8.2983,sdpa_cudnn,0.346,,60.0,1.07e-01,129.7
+NVIDIA H100 PCIe,2.8.0+cu128,4680,187200,sdpa_cudnn,15.1836,sdpa_cudnn,1.0,,1096.9,0.00e+00,363.4
+NVIDIA H100 PCIe,2.8.0+cu128,4680,187200,sdpa_flash,25.0854,sdpa_cudnn,0.605,,1096.9,3.11e-03,219.9
+NVIDIA H100 PCIe,2.8.0+cu128,4680,187200,flash_bf16,23.2527,sdpa_cudnn,0.653,,1096.9,3.11e-03,237.3
+NVIDIA H100 PCIe,2.8.0+cu128,4680,187200,flex_int4_bc,43.7906,sdpa_cudnn,0.347,,342.8,1.20e-01,126.0

@@ -1,0 +1,67 @@
+device: NVIDIA H100 PCIe | torch 2.8.0+cu128 | fp8 tensor cores: True | flash_attn: True | FA3: False
+
+   Nq  Ncache        method       ms vs_bf16* vs_unfused  cacheMB   relerr  TFLOP/s
+-----------------------------------------------------------------------------------
+ 1560   32760    sdpa_cudnn    1.202    1.00x               192.0 0.00e+00    273.7
+ 1560   32760    sdpa_flash    1.898    0.63x               192.0 3.10e-03    173.3
+ 1560   32760    flash_bf16    1.804    0.67x               192.0 3.10e-03    182.3
+ 1560   32760    fused_int4    2.600    0.46x                60.0 1.12e-01    126.5
+ 1560   32760 fused_int4_bc    3.797    0.32x                60.0 1.11e-01     86.6
+ 1560   32760     flex_int4    3.954    0.30x                60.0 1.12e-01     83.2
+/root/work/venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:1481: UserWarning: Dynamo does not know how to trace the builtin `<unknown module>.pybind11_object.__new__.` This function is either a Python builtin (e.g. _warnings.warn) or a third-party C/C++ Python extension (perhaps created with pybind).
+If it is a Python builtin, please file an issue on GitHub so the PyTorch team can add support for it and see the next case for a workaround.
+If it is a third-party C/C++ Python extension, please either wrap it into a PyTorch-understood custom operator (see https://pytorch.org/tutorials/advanced/custom_ops_landing_page.html for more details) or, if it is traceable, use `torch.compiler.allow_in_graph`.
+  torch._dynamo.utils.warn_once(explanation + "\n" + "\n".join(hints))
+ 1560   32760  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+ 1560   93600    sdpa_cudnn    3.386    1.00x               548.4 0.00e+00    269.3
+ 1560   93600    sdpa_flash    5.371    0.63x               548.4 3.14e-03    169.8
+ 1560   93600    flash_bf16    4.882    0.69x               548.4 3.14e-03    186.8
+ 1560   93600    fused_int4    6.967    0.49x               171.4 1.19e-01    130.9
+ 1560   93600 fused_int4_bc    9.753    0.35x               171.4 1.19e-01     93.5
+ 1560   93600     flex_int4   10.928    0.31x               171.4 1.19e-01     83.5
+ 1560   93600  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+ 1560  187200    sdpa_cudnn    6.642    1.00x              1096.9 0.00e+00    272.4
+ 1560  187200    sdpa_flash   10.699    0.62x              1096.9 3.13e-03    169.1
+ 1560  187200    flash_bf16    9.935    0.67x              1096.9 3.13e-03    182.1
+ 1560  187200    fused_int4   13.497    0.49x               342.8 1.23e-01    134.0
+ 1560  187200 fused_int4_bc   19.032    0.35x               342.8 1.23e-01     95.1
+ 1560  187200     flex_int4   21.718    0.31x               342.8 1.23e-01     83.3
+ 1560  187200  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+ 1560  374400    sdpa_cudnn   13.381    1.00x              2193.8 0.00e+00    269.3
+ 1560  374400    sdpa_flash   20.800    0.64x              2193.8 3.16e-03    173.2
+ 1560  374400    flash_bf16   19.825    0.68x              2193.8 3.16e-03    181.8
+ 1560  374400    fused_int4   26.761    0.50x               685.5 1.33e-01    134.7
+ 1560  374400 fused_int4_bc   37.707    0.35x               685.5 1.33e-01     95.6
+ 1560  374400     flex_int4   43.487    0.31x               685.5 1.33e-01     82.9
+ 1560  374400  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+
+ 4680   32760    sdpa_cudnn    2.907    1.00x               192.0 0.00e+00    370.3
+ 4680   32760    sdpa_flash    4.600    0.63x               192.0 3.10e-03    234.0
+ 4680   32760    flash_bf16    4.323    0.67x               192.0 3.10e-03    249.0
+ 4680   32760    fused_int4    6.116    0.47x                60.0 1.07e-01    176.0
+ 4680   32760 fused_int4_bc    7.809    0.37x                60.0 1.07e-01    137.9
+ 4680   32760     flex_int4    5.820    0.50x                60.0 1.07e-01    185.0
+ 4680   32760  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+ 4680   93600    sdpa_cudnn    7.821    1.00x               548.4 0.00e+00    361.3
+ 4680   93600    sdpa_flash   13.160    0.59x               548.4 3.14e-03    214.7
+ 4680   93600    flash_bf16   11.984    0.65x               548.4 3.14e-03    235.8
+ 4680   93600    fused_int4   15.018    0.52x               171.4 1.16e-01    188.2
+ 4680   93600 fused_int4_bc   19.699    0.40x               171.4 1.16e-01    143.5
+ 4680   93600     flex_int4   16.256    0.48x               171.4 1.16e-01    173.8
+ 4680   93600  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+ 4680  187200    sdpa_cudnn   15.218    1.00x              1096.9 0.00e+00    362.6
+ 4680  187200    sdpa_flash   24.936    0.61x              1096.9 3.12e-03    221.3
+ 4680  187200    flash_bf16   23.367    0.65x              1096.9 3.11e-03    236.1
+ 4680  187200    fused_int4   29.413    0.52x               342.8 1.20e-01    187.6
+ 4680  187200 fused_int4_bc   37.554    0.41x               342.8 1.20e-01    146.9
+ 4680  187200     flex_int4   31.981    0.48x               342.8 1.20e-01    172.5
+ 4680  187200  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+ 4680  374400    sdpa_cudnn   32.307    1.00x              2193.8 0.00e+00    337.4
+ 4680  374400    sdpa_flash   49.704    0.65x              2193.8 3.20e-03    219.3
+ 4680  374400    flash_bf16   46.168    0.70x              2193.8 3.20e-03    236.1
+ 4680  374400    fused_int4   58.553    0.55x               685.5 1.34e-01    186.2
+ 4680  374400 fused_int4_bc   74.745    0.43x               685.5 1.34e-01    145.8
+ 4680  374400     flex_int4   63.830    0.51x               685.5 1.34e-01    170.8
+ 4680  374400  flex_int4_bc FAILED: TorchRuntimeError: Dynamo failed to run FX node with fake tensors: call_function <built-in function
+
+saved results/m34_flex_h100pcie.csv   (vs_bf16* = speedup over the fastest BF16 baseline measured for that shape)

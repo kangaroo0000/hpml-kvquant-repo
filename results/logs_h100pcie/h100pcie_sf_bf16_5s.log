@@ -1,0 +1,84 @@
+Free VRAM 78.73260498046875 GB
+KV inference with 3 frames per block
+Number of prompts: 2
+0it [00:00, ?it/s]current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+/root/work/venv/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+1it [00:10, 10.11s/it]current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+current_timestep: 1000.0
+current_timestep: 937.5
+current_timestep: 833.3333129882812
+current_timestep: 625.0
+2it [00:20, 10.01s/it]2it [00:20, 10.03s/it]
+
+==== run_model summary ====
+{
+ "gpu": "NVIDIA H100 PCIe",
+ "model": "selfforcing",
+ "kv_mode": "bf16",
+ "kv_method": "",
+ "bias_corr": false,
+ "kv_impl": "fakequant",
+ "seconds": 5,
+ "inference_s": 7.93,
+ "video_fps": 10.59,
+ "dit_fps": 16.18,
+ "peak_alloc_gb": 23.34
+}
+   31.8%  self_attn_kernel
+   16.5%  self_attn_other (qkv proj, rope, cache clone/roll)
+    4.8%  cross_attn
+   12.7%  ffn_norm_modulation
+   33.7%  vae_decode
+    0.6%  text_encoder
+saved /root/work/hpml-kvquant/results/h100pcie_sf_bf16_5s/timing.json

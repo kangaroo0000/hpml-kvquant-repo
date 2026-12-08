@@ -1,0 +1,5 @@
+{'gpu': 'NVIDIA H100 PCIe', 'device_gb': 79.2, 'reserve_gb': 21.0, 'mode': 'bf16', 'max_latent_frames': 204, 'max_video_s': 51.0}
+{'gpu': 'NVIDIA H100 PCIe', 'device_gb': 79.2, 'reserve_gb': 21.0, 'mode': 'fp8', 'max_latent_frames': 420, 'max_video_s': 105.0}
+{'gpu': 'NVIDIA H100 PCIe', 'device_gb': 79.2, 'reserve_gb': 21.0, 'mode': 'fp8blk', 'max_latent_frames': 420, 'max_video_s': 105.0}
+{'gpu': 'NVIDIA H100 PCIe', 'device_gb': 79.2, 'reserve_gb': 21.0, 'mode': 'int4', 'max_latent_frames': 684, 'max_video_s': 171.0}
+saved results/m6_oom_h100pcie.csv

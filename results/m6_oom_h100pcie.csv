@@ -1,0 +1,5 @@
+gpu,device_gb,reserve_gb,mode,max_latent_frames,max_video_s
+NVIDIA H100 PCIe,79.2,21.0,bf16,204,51.0
+NVIDIA H100 PCIe,79.2,21.0,fp8,420,105.0
+NVIDIA H100 PCIe,79.2,21.0,fp8blk,420,105.0
+NVIDIA H100 PCIe,79.2,21.0,int4,684,171.0

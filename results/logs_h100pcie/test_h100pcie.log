@@ -1,0 +1,33 @@
+OK  nq= 1560 nc= 32760 nf= 4680 bf16  fp8_dot=False rel_err_vs_unfused=3.11e-03
+OK  nq= 1560 nc= 32760 nf= 4680 fp8   fp8_dot=False rel_err_vs_unfused=3.93e-03
+OK  nq= 1560 nc= 32760 nf= 4680 fp8sw fp8_dot=False rel_err_vs_unfused=3.93e-03
+OK  nq= 1560 nc= 32760 nf= 4680 int4  fp8_dot=False rel_err_vs_unfused=3.10e-03
+OK  nq= 1560 nc= 32760 nf= 4680 int4bc fp8_dot=False rel_err_vs_unfused=2.51e-03
+OK  nq= 1560 nc= 32760 nf= 4680 fp8   fp8_dot=True  rel_err_vs_unfused=3.71e-02
+OK  nq= 4680 nc= 93600 nf= 4680 bf16  fp8_dot=False rel_err_vs_unfused=3.13e-03
+OK  nq= 4680 nc= 93600 nf= 4680 fp8   fp8_dot=False rel_err_vs_unfused=4.02e-03
+OK  nq= 4680 nc= 93600 nf= 4680 fp8sw fp8_dot=False rel_err_vs_unfused=4.02e-03
+OK  nq= 4680 nc= 93600 nf= 4680 int4  fp8_dot=False rel_err_vs_unfused=3.12e-03
+OK  nq= 4680 nc= 93600 nf= 4680 int4bc fp8_dot=False rel_err_vs_unfused=2.53e-03
+OK  nq= 4680 nc= 93600 nf= 4680 fp8   fp8_dot=True  rel_err_vs_unfused=4.08e-02
+OK  nq=  100 nc=  1000 nf=   37 bf16  fp8_dot=False rel_err_vs_unfused=2.63e-03
+OK  nq=  100 nc=  1000 nf=   37 fp8   fp8_dot=False rel_err_vs_unfused=3.84e-03
+OK  nq=  100 nc=  1000 nf=   37 fp8sw fp8_dot=False rel_err_vs_unfused=3.84e-03
+OK  nq=  100 nc=  1000 nf=   37 int4  fp8_dot=False rel_err_vs_unfused=2.60e-03
+OK  nq=  100 nc=  1000 nf=   37 int4bc fp8_dot=False rel_err_vs_unfused=2.38e-03
+OK  nq=  100 nc=  1000 nf=   37 fp8   fp8_dot=True  rel_err_vs_unfused=3.66e-02
+ALL PASS
+  method bits  K rel err  V rel err
+     fp8    8     0.0252     0.0258
+     rtn    2     0.3997     0.3927
+     rtn    4     0.0795     0.0781
+     rtn    8     0.0047     0.0046
+    kivi    2     0.3934     0.3927
+    kivi    4     0.0782     0.0781
+    kivi    8     0.0046     0.0046
+  quarot    2     0.3918     0.3930
+  quarot    4     0.0781     0.0781
+  quarot    8     0.0046     0.0046
+E[exp]/exp without correction: [1.007, 1.0064, 1.0058, 1.0076]
+E[exp]/exp with correction:    [1.0001, 0.9999, 1.0001, 0.9999]
+ALL PASS

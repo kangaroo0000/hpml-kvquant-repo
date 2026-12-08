@@ -1,0 +1,47 @@
+{
+  "tag": "h100pcie_ll_int4_rtn_bc_fused_10s",
+  "gpu": "NVIDIA H100 PCIe",
+  "torch": "2.8.0+cu128",
+  "model": "longlive",
+  "kv_mode": "int4",
+  "kv_method": "rtn",
+  "bias_corr": true,
+  "kv_impl": "fused",
+  "sink_bf16": false,
+  "latent_frames": 39,
+  "video_frames": 156,
+  "seconds": 10,
+  "local_attn_size": 12,
+  "sink_size": 3,
+  "videos_generated": 1,
+  "timing_from": "last video",
+  "inference_s": 22.8,
+  "video_fps": 6.84,
+  "peak_alloc_gb": 23.12,
+  "peak_reserved_gb": 24.02,
+  "gpu_ms": {
+    "text_encoder": 273.2,
+    "attn_kernel": 10148.8,
+    "self_attn_total": 13526.8,
+    "cross_attn": 945.8,
+    "block_total": 17068.3,
+    "vae_decode": 5102.0
+  },
+  "calls": {
+    "text_encoder": 1,
+    "attn_kernel": 1950,
+    "self_attn_total": 1950,
+    "cross_attn": 1950,
+    "block_total": 1950,
+    "vae_decode": 1
+  },
+  "dit_fps": 9.14,
+  "breakdown_pct": {
+    "self_attn_kernel": 45.2,
+    "self_attn_other (qkv proj, rope, cache clone/roll)": 15.1,
+    "cross_attn": 4.2,
+    "ffn_norm_modulation": 11.6,
+    "vae_decode": 22.7,
+    "text_encoder": 1.2
+  }
+}

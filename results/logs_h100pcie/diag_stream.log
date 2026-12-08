@@ -1,0 +1,28 @@
+--- 1 layer, 140400 cached + 4680 fresh tokens ---
+cudnn, fresh contiguous tensor : 11.12 ms
+cache view contiguous?         : k True  strides (222842880, 1536, 128, 1)
+cudnn, cache view              : 11.40 ms
+best (cudnn->flash), cache view: 11.87 ms
+get_with_fresh + cudnn         : 12.41 ms
+fp8blk fused, ring cache       : 11.58 ms
+
+--- 30 layers, distinct caches, like the streaming loop (ms per call) ---
+cudnn over 30 layers : 12.07 ms/call   [n/a]
+fp8blk over 30 layers: 11.82 ms/call   [n/a]
+
+--- throttling: 15 repeats of the fp8blk 30-layer loop ---
+  rep  0:  11.70 ms/call   [n/a]
+  rep  1:  11.69 ms/call   [n/a]
+  rep  2:  11.84 ms/call   [n/a]
+  rep  3:  11.81 ms/call   [n/a]
+  rep  4:  11.73 ms/call   [n/a]
+  rep  5:  11.74 ms/call   [n/a]
+  rep  6:  11.82 ms/call   [n/a]
+  rep  7:  11.86 ms/call   [n/a]
+  rep  8:  11.69 ms/call   [n/a]
+  rep  9:  11.72 ms/call   [n/a]
+  rep 10:  11.81 ms/call   [n/a]
+  rep 11:  11.88 ms/call   [n/a]
+  rep 12:  11.75 ms/call   [n/a]
+  rep 13:  11.66 ms/call   [n/a]
+  rep 14:  11.83 ms/call   [n/a]

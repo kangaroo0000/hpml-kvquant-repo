@@ -1,0 +1,110 @@
+Single GPU mode on device cuda
+Free VRAM 78.73260498046875 GB
+KV inference with 3 frames per block
+LoRA enabled with config: {'type': 'lora', 'rank': 256, 'alpha': 256, 'dropout': 0.0, 'dtype': 'bfloat16', 'verbose': False}
+Applying LoRA to generator (inference)...
+LoRA target modules for generator: 300 Linear layers
+peft_config LoraConfig(task_type=None, peft_type=<PeftType.LORA: 'LORA'>, auto_mapping=None, peft_version='0.22.0', base_model_name_or_path=None, revision=None, inference_mode=False, r=256, target_modules={'ffn.2', 'v', 'q', 'ffn.0', 'o', 'k'}, exclude_modules=None, lora_alpha=256, lora_dropout=0.0, fan_in_fan_out=False, bias='none', use_rslora=False, modules_to_save=None, init_lora_weights=True, layers_to_transform=None, layers_pattern=None, rank_pattern={}, alpha_pattern={}, megatron_config=None, megatron_core='megatron.core', trainable_token_indices=None, loftq_config={}, eva_config=None, corda_config=None, astra_config=None, lora_ga_config=None, use_dora=False, velora_config=None, alora_invocation_tokens=None, use_qalora=False, qalora_group_size=16, monteclora_config=None, layer_replication=None, runtime_config=LoraRuntimeConfig(ephemeral_gpu_offload=False), lora_bias=False, target_parameters=None, use_bdlora=None, arrow_config=None, kasa_config=None, ensure_weight_tying=False)
+trainable params: 349,962,240 || all params: 1,768,959,040 || trainable%: 19.7835
+Loading LoRA checkpoint from longlive_models/models/lora.pt
+LoRA weights loaded for generator
+Number of prompts: 16
+0it [00:00, ?it/s]sampled_noise.device cuda:0
+prompts ['A stylish woman strolls down a bustling Tokyo street, the warm glow of neon lights and animated city signs casting vibrant reflections. She wears a sleek black leather jacket paired with a flowing red dress and black boots, her black purse slung over her shoulder. Sunglasses perched on her nose and a bold red lipstick add to her confident, casual demeanor. The street is damp and reflective, creating a mirror-like effect that enhances the colorful lights and shadows. Pedestrians move about, adding to the lively atmosphere. The scene is captured in a dynamic medium shot with the woman walking slightly to one side, highlighting her graceful strides.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 69.41446542739868 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+/root/work/venv/lib/python3.12/site-packages/torchvision/io/_video_deprecation_warning.py:5: UserWarning: The video decoding and encoding capabilities of torchvision are deprecated from version 0.22 and will be removed in version 0.24. We recommend that you migrate to TorchCodec, where we'll consolidate the future decoding/encoding capabilities of PyTorch: https://github.com/pytorch/torchcodec
+  warnings.warn(
+1it [01:05, 65.56s/it]sampled_noise.device cuda:0
+prompts ['A stunning mid-afternoon landscape photograph with a low camera angle, showcasing several giant wooly mammoths treading through a snowy meadow. Their long, wooly fur gently billows in the brisk wind as they move, creating a sense of natural movement. Snow-covered trees and dramatic snow-capped mountains loom in the distance, adding to the majestic setting. Wispy clouds and a high sun cast a warm glow over the scene, enhancing the serene and awe-inspiring atmosphere. The depth of field brings out the detailed textures of the mammoths and the snowy environment, capturing every nuance of these prehistoric giants in breathtaking clarity.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06327867507935 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+2it [02:10, 65.15s/it]sampled_noise.device cuda:0
+prompts ["A movie trailer in a classic cinematic style, featuring the adventurous journey of a 30-year-old space man wearing a vibrant red wool knitted motorcycle helmet. The scene unfolds against a vast blue sky and a desolate salt desert landscape. Shot on 35mm film, the trailer showcases vivid and rich colors, capturing the hero as he navigates through the harsh terrain with determination. His helmet glints under the sun, adding to the dramatic effect. The background is a mix of sweeping desert vistas and distant horizons, with the occasional shimmer of light reflecting off the salt flats. A dynamic medium shot with a sweeping overhead angle, emphasizing the hero's resilience and the vastness of his adventure."]
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06281328201294 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+3it [03:15, 65.11s/it]sampled_noise.device cuda:0
+prompts ["A drone view of waves crashing against the rugged cliffs along Big Sur’s Garay Point beach. The crashing blue waters create white-tipped waves, while the golden light of the setting sun illuminates the rocky shore, casting long shadows. In the distance, a small island with a lighthouse stands tall, its beam piercing the twilight. Green shrubbery covers the cliff’s edge, and the steep drop from the road down to the beach is a dramatic feat, with the cliff’s edges jutting out over the sea. The camera angle provides a bird's-eye view, capturing the raw beauty of the coast and the rugged landscape of the Pacific Coast Highway. The scene is bathed in a warm, golden hue, highlighting the textures and details of the rocky terrain."]
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.0644154548645 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+4it [04:20, 64.95s/it]sampled_noise.device cuda:0
+prompts ['A close-up 3D animated scene of a short, fluffy monster kneeling beside a melting red candle. The monster has large, wide eyes and an open mouth, gazing at the flame with a look of wonder and curiosity. Its soft, fluffy fur contrasts with the warm, dramatic lighting that highlights every detail of its gentle, innocent expression. The pose conveys a sense of playfulness and exploration, as if the creature is discovering the world for the first time. The background features a cozy, warmly lit room with subtle hints of a fireplace and soft furnishings, enhancing the overall atmosphere. The use of warm colors and dramatic lighting creates a captivating and inviting scene.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06179857254028 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+5it [05:24, 64.88s/it]sampled_noise.device cuda:0
+prompts ['A beautifully detailed papercraft illustration of a vibrant coral reef teeming with colorful fish and sea creatures. The coral formations are intricately designed, with each polyp and branch meticulously crafted. Schools of tropical fish swim gracefully among the corals, their scales shimmering in hues of turquoise, orange, and purple. Sea turtles glide smoothly over the reef, while a school of clownfish dart playfully around an anemone. The background features a soft, pastel-colored ocean with gentle waves and a hint of sunlight breaking through. The entire scene is rendered with a lifelike and textured papercraft style, capturing the essence of a thriving underwater ecosystem. A close-up view from a slightly elevated angle.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06086778640747 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+6it [06:29, 64.91s/it]sampled_noise.device cuda:0
+prompts ['A close-up shot of a Victoria crowned pigeon in a naturalistic wildlife photography style, showcasing its striking blue plumage and red chest. The bird’s crest is adorned with delicate, lacy feathers, and its eye is a striking red color, adding to its regal and majestic appearance. The pigeon’s head is tilted slightly to the side, giving it a regal gaze. The background is blurred, emphasizing the bird’s striking beauty against a soft, muted backdrop. The lighting highlights the bird’s feathers, creating a vibrant and lifelike image.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.0651707649231 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+7it [07:34, 64.88s/it]sampled_noise.device cuda:0
+prompts ['A photorealistic closeup video of two pirate ships battling each other as they sail inside a steaming cup of coffee. The ships are intricately detailed, with wooden planks, sails flapping in the breeze, and cannons aimed at each other. The crew members, wearing authentic pirate attire, brandish swords and pistols, their expressions fierce and determined. The coffee foam creates a frothy, turbulent sea, with ripples and waves realistically depicted. The background is a blurred, warm brown coffee surface, with steam rising gently. The camera angle is slightly elevated, capturing the intense action from above.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06340837478638 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+8it [08:40, 65.08s/it]sampled_noise.device cuda:0
+prompts ['A vibrant anime illustration in a thick painting style featuring a young man in his 20s sitting on a fluffy white cloud in the sky, engrossed in reading a classic leather-bound book. He has short, messy black hair and expressive brown eyes, wearing a casual white t-shirt and blue jeans. His posture is relaxed yet attentive, with one leg crossed over the other. The background is a vivid sky with cotton-like clouds and a soft sunset glow, casting a warm orange hue. The scene has a dreamy and ethereal quality. A medium shot with a slightly downward angle.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06210374832153 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+9it [09:44, 64.81s/it]sampled_noise.device cuda:0
+prompts ['A historical footage style photograph depicting a bustling gold rush town in California. The scene captures miners panning for gold in a stream, their faces weathered and determined. Behind them, makeshift wooden shacks and tents line the streets, with smoke rising from chimneys. A man in a dusty hat and tattered clothes stands near a sluice box, his hand on his hip, looking out towards the camera with a mix of hope and hardship. The background features rolling hills and dense forests, with a few oxen-drawn wagons in the distance. The photo has a sepia tone and a grainy texture, capturing the essence of the era. A medium shot with a slightly tilted angle.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06286287307739 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+10it [10:49, 64.96s/it]sampled_noise.device cuda:0
+prompts ['A close-up view of a glass sphere containing a tranquil Zen garden. Inside, a small Eastern dwarf with weathered skin and a serene expression is raking the sand, meticulously creating intricate patterns with a bamboo rake. His movements are deliberate and meditative, enhancing the peaceful atmosphere of the scene. The background is blurred, revealing only hints of greenery and rocks, adding to the serene setting. The sphere itself is polished, reflecting the surroundings subtly. The camera angle captures the dwarf from a slightly elevated position, emphasizing his focused and contemplative pose.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06374406814575 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+11it [11:54, 64.96s/it]sampled_noise.device cuda:0
+prompts ["A cinematic film shot in 70mm, capturing an extreme close-up of a 24-year-old woman's eye as it blinks. The scene takes place during magic hour in Marrakech, with the vibrant colors of the setting sun casting warm hues over the bustling streets. The depth of field emphasizes the intricate details of her almond-shaped eyes, which reflect the lively atmosphere of the city. Her eyes, framed by long, dark lashes, are set against a backdrop of bustling market stalls, ornate architecture, and the soft shadows of the setting sun. The background features a blend of rich textures and vibrant colors, creating a sense of depth and immersion. A medium shot with a slightly elevated perspective, highlighting the natural movement of her eye."]
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06462907791138 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+12it [12:59, 64.86s/it]sampled_noise.device cuda:0
+prompts ['A vibrant cartoon-style illustration depicting a kangaroo performing a lively disco dance. The kangaroo has a joyful expression, with large, expressive eyes and a mischievous grin. It wears a colorful sequined outfit with sparkles, including a glittery top and matching pants. Its tail is fluffed out and swaying rhythmically. The kangaroo moves with natural fluidity, one foot lifted and the other stepping forward. The background features a blurred dance floor with colorful lights and dancing figures, creating a festive atmosphere. The illustration has a smooth, hand-drawn style with exaggerated proportions. A dynamic close-up shot from a slightly elevated angle.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.0633397102356 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+13it [14:04, 64.82s/it]sampled_noise.device cuda:0
+prompts ['A beautifully crafted homemade video set in Lagos, Nigeria in the year 2056, captured with a mobile phone camera. The footage showcases diverse people going about their daily lives in a vibrant and bustling urban environment. The camera captures various individuals: a group of young Nigerian women in colorful traditional attire walking down a crowded street, a man in a smart business suit hurrying past a futuristic billboard, and a family gathered around a street vendor selling fresh fruits. The background features modern skyscrapers, traditional market stalls, and electric vehicles zipping by. The video has a warm, nostalgic feel, with occasional blurs and graininess reminiscent of mobile phone recording. A series of handheld shots and close-ups capture the dynamic energy of the city.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06035661697388 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+14it [15:10, 65.22s/it]sampled_noise.device cuda:0
+prompts ['A high-resolution digital artwork in a realistic botanical style, showcasing a petri dish where a miniature bamboo forest thrives, complete with tiny red pandas running around. The bamboo stalks are slender and green, with delicate leaves swaying gently. The red pandas, with their distinctive reddish-brown fur and black legs, move playfully among the bamboo, sometimes climbing up the stalks or nibbling on leaves. The petri dish is filled with nutrient-rich soil, and the background is a blurred but recognizable forest landscape, with hints of distant mountains and clear blue skies. The entire scene exudes a sense of harmony and tranquility, capturing the wonder of nature in a microscopic world. A macro shot from a low angle, emphasizing the intricate details of the red pandas and the bamboo.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.06116151809692 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+15it [16:15, 65.30s/it]sampled_noise.device cuda:0
+prompts ['A rotating camera view inside a large New York museum gallery, showcasing a towering stack of vintage televisions, each displaying different programs from the 1950s and 1970s. The televisions show a mix of 1950s sci-fi movies, horror films, news broadcasts, static, and a 1970s sitcom. The gallery space is filled with the nostalgic glow of the old TV screens, their edges worn and frames aged. The background features other vintage exhibits and artifacts, adding to the historical ambiance. The televisions are arranged in a dynamic, almost chaotic pattern, creating a sense of visual interest and movement. A wide-angle shot capturing the entire stack and the surrounding gallery space.']
+Moving DynamicSwap_WanTextEncoder to cuda:0 with preserved memory: 66.0641942024231 GB
+kv_cache_size: 18720 (policy: int->local, size=12, frame_seq_length: 1560, num_output_frames: 120)
+[inference] local_attn_size set on model: 12
+16it [17:20, 65.06s/it]16it [17:20, 65.01s/it]
+
+==== run_model summary ====
+{
+ "gpu": "NVIDIA H100 PCIe",
+ "model": "longlive",
+ "kv_mode": "bf16",
+ "kv_method": "",
+ "bias_corr": false,
+ "kv_impl": "fakequant",
+ "seconds": 30,
+ "inference_s": 51.75,
+ "video_fps": 9.28,
+ "dit_fps": null,
+ "peak_alloc_gb": 23.91
+}
+saved /root/work/hpml-kvquant/results/h100pcie_ll_bf16_30s/timing.json
